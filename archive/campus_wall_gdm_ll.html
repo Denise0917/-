@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>校园墙 · [八卦] 顾岱明 & 林澜是真的在一起了吗？ - 清河大学</title>
+
+<link rel="stylesheet" href="../css/style.css"/>
+<script src="../js/main.js" defer></script>
+<script src="../js/auth.js" defer></script>
+
+<style>
+  :root{ color-scheme: dark; }
+  body{ margin:0; background:#0c1119; color:#e8eaee;
+        font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans",sans-serif; }
+  a{ color:#cfd6df; text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  .hidden{ display:none !important; }
+  .container{ max-width:1200px; margin:0 auto; padding:0 14px; }
+  .muted{ color:#9aa0a6; } .small{ font-size:12px; }
+
+  /* 顶部细栏 */
+  .topbar{ background:#0f1320; border-bottom:1px solid #1d2331; color:#c9ced8; font-size:12px; }
+  .topbar .wrap{ max-width:1200px; margin:0 auto; padding:8px 14px;
+                 display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .badge-u{ display:inline-block; margin-left:6px; padding:1px 6px; border-radius:999px;
+            border:1px solid #3a465f; font-size:12px; background:#203047; color:#aee; }
+
+  /* 品牌与主导航 */
+  .mast{ max-width:1200px; margin:0 auto; padding:0 14px; }
+  .brand{ display:flex; align-items:center; gap:12px; padding:14px 0; }
+  .brand img{ width:52px; height:52px; border-radius:10px; border:1px solid #2a3142; background:#111; }
+  .brand .cn{ font-weight:800; font-size:24px; letter-spacing:.5px; }
+  .brand .en{ font-size:12px; color:#98a0ab; }
+
+  .nav{ background:#0f1320; border-top:1px solid #1d2331; border-bottom:1px solid #1d2331; }
+  .nav .wrap{ max-width:1200px; margin:0 auto; padding:0 14px; }
+
+  /* 导航 + 顶部搜索 */
+  .nav-wrap{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .nav-links{ display:flex; gap:22px; flex-wrap:nowrap; }
+  .nav a{ display:inline-block; padding:12px 0; color:#e8eaee; }
+  .nav a:hover{ color:#fff; }
+
+  .nav-search{
+    display:flex; align-items:center; gap:6px; margin-left:auto;
+  }
+  .nav-search input{
+    width:220px; max-width:260px; padding:6px 10px;
+    border-radius:999px; border:1px solid #262d3f;
+    background:#0c1119; color:#e8eaee; font-size:13px; outline:none;
+  }
+  .nav-search input::placeholder{ color:#737b8c; }
+  .nav-search input:focus{
+    border-color:#3b82f6;
+    box-shadow:0 0 0 1px rgba(59,130,246,.35);
+  }
+  .nav-search button{
+    padding:5px 12px; border-radius:999px; border:1px solid #36527a;
+    background:#1f2a3f; color:#e8eaee; font-size:13px; cursor:pointer;
+  }
+  .nav-search button:hover{
+    border-color:#4f7dd9; background:#243455;
+  }
+
+  /* 帖子卡片 */
+  .card{ background:#141822; border:1px solid #202636; border-radius:12px;
+         padding:18px 18px 20px; margin:20px 0 26px; }
+  .thread-title{
+    font-size:20px; font-weight:600; margin:0 0 6px;
+  }
+  .thread-meta{
+    font-size:12px; color:#9aa0a6; margin-bottom:10px;
+  }
+  .thread-meta span + span::before{
+    content:"·"; margin:0 4px; color:#50586a;
+  }
+  .thread-body{
+    margin-top:8px; font-size:14px; line-height:1.7; white-space:pre-wrap;
+  }
+
+  .divider{
+    border-top:1px solid #202636; margin:14px -18px 10px; padding-top:10px;
+  }
+
+  /* 回帖列表 */
+  .reply-list{
+    list-style:none; margin:0; padding:0;
+  }
+  .reply-item{
+    padding:10px 0 12px;
+    border-bottom:1px dashed #223046;
+  }
+  .reply-head{
+    display:flex; align-items:center; justify-content:space-between; gap:6px;
+    font-size:12px; color:#a3adbd;
+  }
+  .reply-author{
+    font-weight:500; color:#d5d9e4;
+  }
+  .reply-floor{
+    color:#7f8797;
+  }
+  .reply-time{
+    color:#7f8797;
+  }
+  .reply-body{
+    margin-top:6px; font-size:14px; line-height:1.6;
+    white-space:pre-wrap;
+  }
+
+  .tag-pill{
+    display:inline-block; padding:1px 7px;
+    border-radius:999px; border:1px solid #2b3854;
+    background:#162136; font-size:11px; margin-left:6px; color:#cdd6e3;
+  }
+
+  .op-tag{
+    display:inline-block; margin-left:6px;
+    padding:1px 6px; border-radius:999px; font-size:11px;
+    border:1px solid #3751a8; color:#9fb3ff; background:#151d38;
+  }
+
+  .badge-hot{
+    display:inline-block; margin-left:8px; padding:1px 6px;
+    border-radius:999px; border:1px solid #b45309;
+    font-size:11px; color:#fed7aa; background:#451a03;
+  }
+
+  .quote{
+    margin-top:6px; padding:6px 8px;
+    border-radius:6px; background:#111724; border:1px dashed #28334a;
+    font-size:12px; color:#9aa0a6;
+  }
+
+  .hint-box{
+    margin-top:12px; padding:8px 10px;
+    border-radius:8px; background:#111724; border:1px dashed #28334a;
+    font-size:12px; color:#9aa0a6;
+  }
+
+  footer{ background:#0f1320; border-top:1px solid #1d2331; margin-top:24px; }
+  footer .wrap{ max-width:1200px; margin:0 auto; padding:18px 14px;
+                color:#97a0ad; font-size:12px; display:flex; justify-content:space-between; }
+
+  /* 兜底登录模态（main.js 会自动复用） */
+  #loginMask{ position:fixed; inset:0; background:rgba(0,0,0,.55);
+              display:none; align-items:center; justify-content:center; z-index:999; }
+  #loginMask .box{ width:380px; background:#141822; border:1px solid #202636;
+                   border-radius:12px; padding:16px; }
+  .input{ background:#0e1116; border:1px solid #1c2230; border-radius:6px;
+          padding:8px 10px; color:#e8eaee; width:100%; box-sizing:border-box; }
+  .btn{ background:#1b2333; border:1px solid #2a3347; border-radius:8px;
+        color:#e8eaee; padding:8px 12px; cursor:pointer; }
+  .btn.primary{ background:#21406b; border-color:#2c538a; }
+  .btn:hover{ border-color:#3a4661; }
+
+</style>
+</head>
+<body>
+
+<!-- 顶部细栏 -->
+<div class="topbar">
+  <div class="wrap">
+    <div>欢迎访问清河大学官方网站</div>
+    <div id="userArea">
+      <a href="../inbox.html" id="inboxLink">收件箱</a>
+      <span id="userName" style="margin:0 8px;">未登录</span>
+      <a href="#" id="btnLogin">学生登录</a>
+      <a href="#" id="btnLogout" class="hidden">退出</a>
+      <a href="../index.html">首页</a>
+    </div>
+  </div>
+</div>
+
+<!-- 品牌与主导航 -->
+<div class="mast">
+  <div class="brand">
+    <img src="../images/logo.png" alt="清河大学校徽"/>
+    <div>
+      <div class="cn">清河大学</div>
+      <div class="en">QINGHE UNIVERSITY</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="wrap nav-wrap">
+    <!-- 左侧导航链接 -->
+    <div class="nav-links">
+      <a href="/index.html">首页</a>
+      <a href="/overview.html">学校概况</a>
+      <a href="/organization.html">组织机构</a>
+      <a href="/education.html">教育教学</a>
+      <a href="/research.html">科学研究</a>
+      <a href="/admission.html">招生就业</a>
+      <a href="/campus.html">校园服务</a>
+      <a href="/faculty.html">教师队伍</a>
+      <a href="/archive.html">校史档案</a>
+    </div>
+
+    <!-- 右侧站内搜索 -->
+    <form class="nav-search" id="siteSearchForm" action="/search.html">
+      <input
+        type="text"
+        id="siteSearchInput"
+        name="q"
+        placeholder="搜索：B-4、门禁记录、奖学金…"
+        autocomplete="off"
+      />
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</div>
+
+<div class="container" style="margin-top:12px;">
+  <div class="muted small" style="margin:6px 2px 10px;">
+    <a href="../index.html">首页</a> · <span>校园墙（学生匿名社区 · 节选截图）</span>
+  </div>
+
+  <div class="card">
+    <!-- 主楼 -->
+    <div>
+      <h1 class="thread-title">
+        [八卦] 信息学部那对顾岱明 &amp; 林澜，是真的在一起了吗？
+        <span class="badge-hot">热帖 · 999+</span>
+      </h1>
+      <div class="thread-meta">
+        <span>来自：<strong>校园墙 · 匿名树洞</strong></span>
+        <span>板块：<span class="muted">#信息学部 #CP乱炖</span></span>
+        <span>发布时间：2025-03-05 21:13</span>
+      </div>
+      <div class="thread-body">
+【纯吃瓜，不上升真人，请理智嗑 CP 🙏】
+
+最近是不是只有我一个人磕到这对啊？信息学部的<strong>顾岱明</strong>（那个竞赛大佬）和<strong>林澜</strong>（记忆可视化那个项目的学姐），真的好像在谈恋爱欸……
+
+上周在西苑那边自习回来，看到他们两个晚上一起从图书馆往实验楼那边走，隔着路灯都觉得是<strong>郎才女貌</strong>，气场太搭了🥺
+
+平时教室里也老是看到他们坐一起改代码、对数据，走路的步子都很同步（真的），顾会下意识帮林拉一下电脑线、挪凳子那种小细节。
+
+只是好奇问一句：  
+<strong>他们俩，是不是已经在一起了？</strong>  
+还是只是「纯学术搭子」？我个人是已经嗑死了……
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 回帖列表 -->
+    <ul class="reply-list">
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">匿名 1号吃瓜群众</span>
+            <span class="op-tag">楼主</span>
+          </div>
+          <div class="reply-time">1楼 · 2025-03-05 21:13</div>
+        </div>
+        <div class="reply-body">
+补充一下：那天他们从实验楼门口出来的时候，顾帮她把包背到一半，又退回去假装没事人一样拿在手里，笑死我，本人磕疯了。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">信息学部路过</span>
+            <span class="reply-floor">2楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 21:20</div>
+        </div>
+        <div class="reply-body">
+是我们院的，确实经常看到一起出现。  
+上次系里开会，老师还当众表扬说「某位同学和他的项目搭档」，全场都在看他们俩 🤭
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">嗑学术 CP 不犯法</span>
+            <span class="reply-floor">3楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 21:26</div>
+        </div>
+        <div class="reply-body">
+嗑了嗑了！两个人都竞赛、论文一堆，站在一起就是那种「自律人」CP 的感觉。  
+<strong>成绩好 + 项目好 + 人长得好看</strong>，不管谈不谈，我都先磕为敬 (´▽`ʃ♡ƪ)
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">西苑 3 栋住户</span>
+            <span class="reply-floor">4楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 21:33</div>
+        </div>
+        <div class="reply-body">
+之前在<strong>西苑</strong>楼下看见过顾在那边等人，手里拿着两杯奶茶，等了挺久。  
+后来林下来，两个人就一边走一边说项目的事情，节奏很熟，真的不像刚认识的样子。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">理智一点点</span>
+            <span class="reply-floor">5楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 21:40</div>
+        </div>
+        <div class="reply-body">
+校园墙这种地方，别把真人直接绑定 CP 了吧……  
+一个实验室里面师生、学长学姐带项目，本来就很容易被误会。  
+嗑可以嗑，但别乱截图乱发，留点空间给当事人。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">知道点内情的</span>
+            <span class="reply-floor">6楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 21:52</div>
+        </div>
+        <div class="reply-body">
+只说事实：他们俩确实一起上过台拿奖，实验室项目里分工也挺紧密的。  
+但私下到底怎样，外人很难知道。学院内部有各种传闻，别全信就是了。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">不太喜欢林</span>
+            <span class="reply-floor">7楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 22:03</div>
+        </div>
+        <div class="reply-body">
+说句得罪人的话，我对<strong>林</strong>印象一般。  
+在教室里对老师同学都挺客气，但回宿舍楼周围见过几次她电话里说话那种语气，真的不算好相处那一挂的。  
+有时候会觉得她对人是双标：对「有用的人」特别温柔，对普通同学就很冷淡。仅个人观感。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">信息学部同级生</span>
+            <span class="reply-floor">8楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 22:11</div>
+        </div>
+        <div class="reply-body">
+我反而觉得林性格挺「收着」的，但也没到坏的程度，就是边界感比较强。  
+反倒是顾那种，总是看起来礼貌又周到，其实真实想法谁也不太清楚。  
+<strong>表面光鲜的学霸</strong>，心里在想什么，外人也未必懂。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">顾粉路过</span>
+            <span class="reply-floor">9楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 22:19</div>
+        </div>
+        <div class="reply-body">
+顾人还可以吧，上课提问、带队做题也挺负责的。  
+但他那种<strong>目标感太强</strong>的人，确实有点压迫感，跟他一起上自习会本能挺直腰背那种……
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">「有点想转专业」</span>
+            <span class="reply-floor">10楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 22:28</div>
+        </div>
+        <div class="reply-body">
+我倒是听过版本完全相反的八卦：  
+有人说<strong>顾才是那个「看起来一套，背地里一套」</strong>的——对老师、学弟妹永远是完美学长人设，但关起门来脾气不太好。  
+不保证真伪，反正信息学部这些故事一茬接一茬。
+        </div>
+      </li>
+
+      <!-- 舍友现身说法 -->
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">可能是舍友</span>
+            <span class="reply-floor">11楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 22:41</div>
+        </div>
+        <div class="reply-body">
+只说一句：我<strong>认识顾很久</strong>。  
+有时候他认真到让我有点发毛，尤其是盯着你问问题的时候，那种<strong>被审视的感觉</strong>会特别强。
+
+我们宿舍的人，单独和他一起在寝室的时候，多少都会有一点点不自在。  
+而且他特别自恋，我听说他密码都设为Top1加获奖年份，生怕别人不知道！
+
+你说他是好相处的人吗？  
+他确实从来没迟到过，比赛带队也很负责。  
+但是他眼神真的很吓人，  
+在只有两个人的时候，我是真不太敢随便说话。
+          <div class="quote">
+（别来人肉我是谁，发完就删软件那种。只是觉得，有些光鲜的故事背后，也许没那么简单。）
+          </div>
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">「嗑归嗑，别上升」</span>
+            <span class="reply-floor">12楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 22:55</div>
+        </div>
+        <div class="reply-body">
+楼上这位有点吓人……  
+不过说真的，CP 粉还是要有点边界感，真人各有各的生活。  
+你们只看到「郎才女貌」，当事人压力可能比我们想象的大得多。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">围观但不站队</span>
+            <span class="reply-floor">13楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 23:04</div>
+        </div>
+        <div class="reply-body">
+单纯从旁观者视角讲，他们俩确实挺登对的——都拿过奖，都上过学院推文，还有项目合照。  
+<strong>「门当户对式学术搭子」</strong>吧，谈不谈恋爱另说。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">匿名小号 314</span>
+            <span class="reply-floor">14楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 23:15</div>
+        </div>
+        <div class="reply-body">
+有一点点替旁边的人难受。  
+大家总是盯着「最闪亮的两个人」，但同组的其他同学、同专业的其他人，就好像永远是背景板。  
+有时候这种<strong>无形的比较</strong>也挺伤人的。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">「不想被看见的人」</span>
+            <span class="reply-floor">15楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 23:24</div>
+        </div>
+        <div class="reply-body">
+说句实话，学院里并不是所有人都喜欢林。  
+有同学觉得她太「完美」了，完美到有点不真实。  
+奖学金、项目、竞赛、保研名额，最后好像都自然地绕到了同一拨人身上，剩下的人连抱怨都显得不像话。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">吃瓜吃到饱</span>
+            <span class="reply-floor">16楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 23:37</div>
+        </div>
+        <div class="reply-body">
+好复杂的楼……从「磕 CP」一路发展到「人性观察 &amp; 学院权力结构」😅  
+不过也说明一点：  
+<strong>你永远不知道别人在背后怎么评价你。</strong>  
+当事人可能只是想着好好做项目，旁边各种视角已经开始写小说了。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">理智路人</span>
+            <span class="reply-floor">17楼</span>
+          </div>
+          <div class="reply-time">2025-03-05 23:50</div>
+        </div>
+        <div class="reply-body">
+总结一下本帖信息量：
+
+- 有人嗑 CP，觉得<strong>顾 &amp; 林</strong>是天生一对；
+- 有人觉得两个人都<strong>太优秀</strong>，看着就很般配；
+- 有人不太喜欢林，觉得她对人有距离；
+- 有人不太信任顾，觉得他<strong>表面一套背后一套</strong>；
+- 还有自称舍友的人，觉得顾有点<strong>压迫感和控制欲</strong>。
+
+真相如何，当事人自己清楚。  
+我们这些在墙上刷帖的，大概也只是路过别人故事的路人而已。
+        </div>
+      </li>
+
+      <li class="reply-item">
+        <div class="reply-head">
+          <div>
+            <span class="reply-author">系统提示</span>
+            <span class="reply-floor">18楼</span>
+          </div>
+          <div class="reply-time">2025-03-06 00:02</div>
+        </div>
+        <div class="reply-body">
+本帖已被标记为「高热度 · 真人相关」，请谨慎评论，避免人身攻击与泄露隐私。  
+如当事人认为内容不当，可通过校园墙后台进行申诉。
+        </div>
+      </li>
+
+    </ul>
+
+    
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>版权所有 © 2025 清河大学</div>
+    <div><a href="../overview.html">学校概况</a> · <a href="../organization.html">组织机构</a> · <a href="../education.html">教育教学</a></div>
+  </div>
+</footer>
+
+<!-- 兜底登录模态（main.js 会自动复用） -->
+<div id="loginMask">
+  <div class="box">
+    <h3 style="margin:0 0 8px">账号登录</h3>
+    <p class="small">示例：林镜 <code>linjing@stu.qh.edu</code> / 管理员 <code>zhang.gq@qh.edu</code>　密码 <code>qh-2025</code></p>
+    <label class="small">学号或邮箱</label>
+    <input id="inpUser" class="input" placeholder="如：linjing@stu.qh.edu 或 2025X0001"/>
+    <label class="small" style="margin-top:8px;display:block">密码</label>
+    <input id="inpPass" type="password" class="input" placeholder="请输入密码"/>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" data-k="cancel">取消</button>
+      <button class="btn primary" data-k="ok">登录</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
